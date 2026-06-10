@@ -102,7 +102,7 @@ export const resetPassword = async (req, res) => {
         if(!user){
             return res.status(400).json({message: 'Invalid OTP or OTP expired!'});
         }
-        user.password = newpassword;
+        user.password = newPassword;
 
         user.resetOTP = undefined;
         user.resetOTPExpires = undefined;

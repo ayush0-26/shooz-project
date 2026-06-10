@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom'; // 👈 useLocation ko add kiya tracking ke liye
 import {
   AppBar,
   Toolbar,
@@ -9,7 +10,6 @@ import {
   Badge,
   Typography,
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
 
 import SearchIcon from '@mui/icons-material/Search';
 import PersonIcon from '@mui/icons-material/Person';
@@ -22,16 +22,32 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import logo from '../../assets/logo.webp'; // SHOOZ logo
 
 const Header = () => {
-  const [activeTab, setActiveTab] = useState(0);
   const navigate = useNavigate();
+  const location = useLocation(); // 👈 URL track karne ke liye remote variable
+  const [activeTab, setActiveTab] = useState(0);
 
+  // 🔄 URL ke basis par active tab indicator line ko manage karna
+  useEffect(() => {
+    if (location.pathname === '/') {
+      setActiveTab(0); // Home select hoga
+    } else if (location.pathname === '/shop') {
+      setActiveTab(1); // Shop select hoga
+    } else {
+      setActiveTab(false); // Login/Register page par koi tab highlight nahi hoga
+    }
+  }, [location.pathname]);
+
+  // 🛣️ Tab change controller block
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
+    if (newValue === 0) navigate('/');
+    if (newValue === 1) navigate('/shop');
   };
 
   return (
     <AppBar position="static" color="transparent" elevation={0} sx={{ borderBottom: '1px solid #f0f0f0' }}>
 
+      {/* Top small status bar */}
       <Box
         sx={{
           bgcolor: '#f8f8f8',
@@ -81,7 +97,7 @@ const Header = () => {
         </Box>
       </Box>
 
-
+      {/* Main Branding navigation bar */}
       <Toolbar sx={{ px: { xs: 2, md: 6 }, py: 1, display: 'flex', justifyContent: 'space-between' }}>
 
         {/* logo */}
@@ -93,13 +109,14 @@ const Header = () => {
           onClick={() => navigate('/')}
         />
 
-
+        {/* Navigation Tabs System */}
         <Tabs
           value={activeTab}
-          onChange={handleTabChange}
+          onChange={handleTabChange} // 👈 Tab change click hook handle tab change standard implementation
           textColor="primary"
           indicatorColor="primary"
           sx={{
+            '& .MuiTabs-indicator': { bgcolor: '#000', height: '2px' }, // Blue color hatakar simple elegant black indicator joda
             '& .MuiTab-root': {
               textTransform: 'none',
               fontWeight: 500,
@@ -107,9 +124,14 @@ const Header = () => {
               minWidth: 'auto',
               mx: 1.5,
               color: '#111',
+            },
+            '& .Mui-selected': {
+              color: '#000 !important',
+              fontWeight: '700 !important'
             }
           }}
         >
+          {/* ✅ FIX: component={Link} aur to="/" hata kar clean tags kiye jisse logic runtime click par switch ho */}
           <Tab label="Home" icon={<KeyboardArrowDownIcon />} iconPosition='end' />
           <Tab label="Shop" icon={<KeyboardArrowDownIcon />} iconPosition='end' />
           <Tab label="Product" icon={<KeyboardArrowDownIcon />} iconPosition='end' />
@@ -118,7 +140,7 @@ const Header = () => {
           <Tab label="Buy Now" />
         </Tabs>
 
-        {/*  Icons */}
+        {/* Icons Utility Bar */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <IconButton color="inherit" size="small">
             <SearchIcon sx={{ color: '#222' }} />

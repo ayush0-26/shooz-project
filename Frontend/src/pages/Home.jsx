@@ -1,0 +1,168 @@
+import React, { useState, useEffect } from 'react';
+import { Box, Typography, Button, MobileStepper } from '@mui/material';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+
+const carouselData = [
+  {
+    subtitle: "STEP INTO STYLE",
+    title: "Discover The Latest Trends In Footwear",
+    description: "From classic sneakers to trendy boots, our collection has something for everyone.",
+    bgImage: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000", // Replace with your orange shoe img
+    btnText: "SHOP NOW"
+  },
+  {
+    subtitle: "ELEVATE YOUR LOOK",
+    title: "Find The Perfect Pair Of Shoes To Complete Your Look",
+    description: "Explore our wide range of styles, colors, and materials to find the perfect shoes for any occasion.",
+    bgImage: "https://images.unsplash.com/photo-1514989940723-e8e5163ccbe8?w=1000", // Replace with your dark purple shoe img
+    btnText: "SHOP NOW"
+  },
+  {
+    subtitle: "COMFORT FIRST",
+    title: "Discover Shoes That Look Good And Feel Even Better",
+    description: "Features comfortable and stylish footwear to keep your feet happy all day long.",
+    bgImage: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1000", // Replace with your running/beach img
+    btnText: "SHOP NOW"
+  }
+];
+
+export default function CustomCarousel() {
+  const [activeStep, setActiveStep] = useState(0);
+  const maxSteps = carouselData.length;
+
+  // 2. Auto-play logic (Optional, loops every 5 seconds)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStep((prevStep) => (prevStep + 1) % maxSteps);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [maxSteps]);
+
+  // 3. Handler when user clicks on a pagination dot directly
+  const handleDotClick = (index) => {
+    setActiveStep(index);
+  };
+
+  const currentSlide = carouselData[activeStep];
+
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        width: '100%',
+        height: '80vh', // Adjust height as per your design
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-start',
+        overflow: 'hidden',
+       
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url(${currentSlide.bgImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        transition: 'background-image 0.5s ease-in-out',
+        padding: { xs: '20px', md: '80px' },
+        color: '#fff',
+      }}
+    >
+      {/* Text Content Overlay */}
+      <Box sx={{ maxWidth: '600px', zIndex: 2 }}>
+        <Typography 
+          variant="overline" 
+          sx={{ letterSpacing: 2, fontWeight: 'bold', opacity: 0.8 }}
+        >
+          {currentSlide.subtitle}
+        </Typography>
+        
+        <Typography 
+          variant="h2" 
+          component="h1" 
+          sx={{ 
+            fontWeight: 'bold', 
+            marginY: 2,
+            fontSize: { xs: '2.5rem', md: '4rem' } 
+          }}
+        >
+          {currentSlide.title}
+        </Typography>
+
+        <Typography 
+          variant="body1" 
+          sx={{ marginBottom: 4, fontSize: '1.1rem', opacity: 0.9 }}
+        >
+          {currentSlide.description}
+        </Typography>
+
+        <Button 
+          variant="contained" 
+          endIcon={<ArrowForwardIcon />}
+          sx={{
+            backgroundColor: '#e91e63', // Customize your button color here
+            color: '#fff',
+            padding: '12px 28px',
+            borderRadius: '50px',
+            fontWeight: 'bold',
+            '&:hover': {
+              backgroundColor: '#c2185b',
+            }
+          }}
+        >
+          {currentSlide.btnText}
+        </Button>
+      </Box>
+
+      {/* Pagination Dots Controller */}
+      <Box
+        sx={{
+          position: 'absolute',
+          bottom: 20,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 3,
+          backgroundColor: 'transparent',
+        }}
+      >
+        <MobileStepper
+          variant="dots"
+          steps={maxSteps}
+          position="static"
+          activeStep={activeStep}
+          sx={{
+            backgroundColor: 'transparent',
+            '& .MuiMobileStepper-dot': {
+              backgroundColor: 'rgba(255, 255, 255, 0.5)',
+              width: 10,
+              height: 10,
+              cursor: 'pointer',
+              mx: 0.5,
+              transition: 'all 0.3s ease',
+            },
+            '& .MuiMobileStepper-dotActive': {
+              backgroundColor: '#e91e63', // Color of active dot
+              width: 14,                 // Makes the active dot slightly larger
+            },
+          }}
+          // Maps dot clicking mechanism
+          nextButton={null} 
+          backButton={null}
+        />
+        {/* Creating a clickable overlay for dots since MobileStepper dots aren't clickable out of the box */}
+        <Box 
+          sx={{ 
+            position: 'absolute', 
+            top: 0, left: 0, right: 0, bottom: 0, 
+            display: 'flex', 
+            justifyContent: 'center' 
+          }}
+        >
+          {carouselData.map((_, index) => (
+            <Box
+              key={index}
+              onClick={() => handleDotClick(index)}
+              sx={{ width: 20, height: 20, cursor: 'pointer', mx: 0.2 }}
+            />
+          ))}
+        </Box>
+      </Box>
+    </Box>
+  );
+}
