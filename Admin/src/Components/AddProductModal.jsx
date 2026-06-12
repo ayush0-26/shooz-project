@@ -7,7 +7,7 @@ const AddProductModal = ({ open, onClose, categories, onSave, editData }) => {
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState('');
 
-  // 🔄 Jab bhi editData badlega, form fields automatically fill ho jayengi
+  
   useEffect(() => {
     if (editData) {
       setFormData({
@@ -59,7 +59,7 @@ const AddProductModal = ({ open, onClose, categories, onSave, editData }) => {
             <TextField label="Product Name" name="name" fullWidth size="small" required value={formData.name} onChange={handleInputChange} />
             <TextField label="Brand Name" name="brand" fullWidth size="small" required value={formData.brand} onChange={handleInputChange} />
             <TextField label="Price ($)" name="price" type="number" fullWidth size="small" required value={formData.price} onChange={handleInputChange} />
-            
+
             <TextField select label="Select Category" name="category" fullWidth size="small" required value={formData.category} onChange={handleInputChange}>
               {categories.map((option) => (
                 <MenuItem key={option} value={option}>{option}</MenuItem>

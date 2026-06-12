@@ -37,7 +37,7 @@ const FrontendCategories = () => {
 
   const currentCategoryName = categoriesData[activeTab].name;
 
-  // Filters live cloud database objects on the fly
+ 
   const filteredProducts = products.filter(product => product.category === currentCategoryName);
 
   return (

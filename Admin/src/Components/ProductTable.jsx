@@ -1,7 +1,7 @@
 import React from 'react';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Box, IconButton } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit'; // 👈 Added Edit Icon
+import EditIcon from '@mui/icons-material/Edit'; 
 
 const ProductTable = ({ products, onEdit, onDelete }) => {
   return (
@@ -32,7 +32,8 @@ const ProductTable = ({ products, onEdit, onDelete }) => {
                 <IconButton color="primary" onClick={() => onEdit(row)} sx={{ mr: 1 }}>
                   <EditIcon />
                 </IconButton>
-                {/* ❌ DELETE BUTTON */}
+                
+                
                 <IconButton color="error" onClick={() => onDelete(row.id)}>
                   <DeleteIcon />
                 </IconButton>
