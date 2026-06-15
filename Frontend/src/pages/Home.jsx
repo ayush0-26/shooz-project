@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Typography, Button, MobileStepper } from '@mui/material';
+import { Box, Typography, Button, MobileStepper, Grid } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
+import img1 from '../assets/grid-three-1.webp';
+import img2 from '../assets/grid-three-2.webp';
+import img3 from '../assets/grid-three-3.webp';
 const carouselData = [
   {
     subtitle: "STEP INTO STYLE",
@@ -30,7 +33,7 @@ export default function CustomCarousel() {
   const [activeStep, setActiveStep] = useState(0);
   const maxSteps = carouselData.length;
 
-  // 2. Auto-play logic (Optional, loops every 5 seconds)
+
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveStep((prevStep) => (prevStep + 1) % maxSteps);
@@ -38,7 +41,7 @@ export default function CustomCarousel() {
     return () => clearInterval(timer);
   }, [maxSteps]);
 
-  // 3. Handler when user clicks on a pagination dot directly
+
   const handleDotClick = (index) => {
     setActiveStep(index);
   };
@@ -46,123 +49,194 @@ export default function CustomCarousel() {
   const currentSlide = carouselData[activeStep];
 
   return (
-    <Box
-      sx={{
-        position: 'relative',
-        width: '100%',
-        height: '80vh', // Adjust height as per your design
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'flex-start',
-        overflow: 'hidden',
-       
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url(${currentSlide.bgImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        transition: 'background-image 0.5s ease-in-out',
-        padding: { xs: '20px', md: '80px' },
-        color: '#fff',
-      }}
-    >
-      {/* Text Content Overlay */}
-      <Box sx={{ maxWidth: '600px', zIndex: 2 }}>
-        <Typography 
-          variant="overline" 
-          sx={{ letterSpacing: 2, fontWeight: 'bold', opacity: 0.8 }}
-        >
-          {currentSlide.subtitle}
-        </Typography>
-        
-        <Typography 
-          variant="h2" 
-          component="h1" 
-          sx={{ 
-            fontWeight: 'bold', 
-            marginY: 2,
-            fontSize: { xs: '2.5rem', md: '4rem' } 
-          }}
-        >
-          {currentSlide.title}
-        </Typography>
-
-        <Typography 
-          variant="body1" 
-          sx={{ marginBottom: 4, fontSize: '1.1rem', opacity: 0.9 }}
-        >
-          {currentSlide.description}
-        </Typography>
-
-        <Button 
-          variant="contained" 
-          endIcon={<ArrowForwardIcon />}
-          sx={{
-            backgroundColor: '#e91e63', // Customize your button color here
-            color: '#fff',
-            padding: '12px 28px',
-            borderRadius: '50px',
-            fontWeight: 'bold',
-            '&:hover': {
-              backgroundColor: '#c2185b',
-            }
-          }}
-        >
-          {currentSlide.btnText}
-        </Button>
-      </Box>
-
-      {/* Pagination Dots Controller */}
+    <>
       <Box
         sx={{
-          position: 'absolute',
-          bottom: 20,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          zIndex: 3,
-          backgroundColor: 'transparent',
+          position: 'relative',
+          width: '100%',
+          height: '80vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'flex-start',
+          overflow: 'hidden',
+
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url(${currentSlide.bgImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          transition: 'background-image 0.5s ease-in-out',
+          padding: { xs: '20px', md: '80px' },
+          color: '#fff',
         }}
       >
-        <MobileStepper
-          variant="dots"
-          steps={maxSteps}
-          position="static"
-          activeStep={activeStep}
+
+        <Box sx={{ maxWidth: '600px', zIndex: 2 }}>
+          <Typography
+            variant="overline"
+            sx={{ letterSpacing: 2, fontWeight: 'bold', opacity: 0.8 }}
+          >
+            {currentSlide.subtitle}
+          </Typography>
+
+          <Typography
+            variant="h2"
+            component="h1"
+            sx={{
+              fontWeight: 'bold',
+              marginY: 2,
+              fontSize: { xs: '2.5rem', md: '4rem' }
+            }}
+          >
+            {currentSlide.title}
+          </Typography>
+
+          <Typography
+            variant="body1"
+            sx={{ marginBottom: 4, fontSize: '1.1rem', opacity: 0.9 }}
+          >
+            {currentSlide.description}
+          </Typography>
+
+          <Button
+            variant="contained"
+            endIcon={<ArrowForwardIcon />}
+            sx={{
+              backgroundColor: '#e91e63',
+              color: '#fff',
+              padding: '12px 28px',
+              borderRadius: '50px',
+              fontWeight: 'bold',
+              '&:hover': {
+                backgroundColor: '#c2185b',
+              }
+            }}
+          >
+            {currentSlide.btnText}
+          </Button>
+        </Box>
+
+
+        <Box
           sx={{
+            position: 'absolute',
+            bottom: 20,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 3,
             backgroundColor: 'transparent',
-            '& .MuiMobileStepper-dot': {
-              backgroundColor: 'rgba(255, 255, 255, 0.5)',
-              width: 10,
-              height: 10,
-              cursor: 'pointer',
-              mx: 0.5,
-              transition: 'all 0.3s ease',
-            },
-            '& .MuiMobileStepper-dotActive': {
-              backgroundColor: '#e91e63', // Color of active dot
-              width: 14,                 // Makes the active dot slightly larger
-            },
-          }}
-          // Maps dot clicking mechanism
-          nextButton={null} 
-          backButton={null}
-        />
-        {/* Creating a clickable overlay for dots since MobileStepper dots aren't clickable out of the box */}
-        <Box 
-          sx={{ 
-            position: 'absolute', 
-            top: 0, left: 0, right: 0, bottom: 0, 
-            display: 'flex', 
-            justifyContent: 'center' 
           }}
         >
-          {carouselData.map((_, index) => (
-            <Box
-              key={index}
-              onClick={() => handleDotClick(index)}
-              sx={{ width: 20, height: 20, cursor: 'pointer', mx: 0.2 }}
-            />
-          ))}
+          <MobileStepper
+            variant="dots"
+            steps={maxSteps}
+            position="static"
+            activeStep={activeStep}
+            sx={{
+              backgroundColor: 'transparent',
+              '& .MuiMobileStepper-dot': {
+                backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                width: 10,
+                height: 10,
+                cursor: 'pointer',
+                mx: 0.5,
+                transition: 'all 0.3s ease',
+              },
+              '& .MuiMobileStepper-dotActive': {
+                backgroundColor: '#e91e63',
+                width: 14,
+              },
+            }}
+
+            nextButton={null}
+            backButton={null}
+          />
+
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0, left: 0, right: 0, bottom: 0,
+              display: 'flex',
+              justifyContent: 'center'
+            }}
+          >
+            {carouselData.map((_, index) => (
+              <Box
+                key={index}
+                onClick={() => handleDotClick(index)}
+                sx={{ width: 20, height: 20, cursor: 'pointer', mx: 0.2 }}
+              />
+            ))}
+          </Box>
         </Box>
       </Box>
-    </Box>
+
+      <Box>
+        <Grid
+          container
+          spacing={2}
+          sx={{ marginTop: 5, marginBottom: 5, px: 6, justifyContent: 'center', alignItems: 'center' }}
+        >
+
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            {/* This wrapping Box acts as the relative anchor for absolute positioning */}
+            <Box sx={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
+              <Box
+                component="img"
+                src={img1}
+                alt="Men collection"
+                sx={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+
+              <Box sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', bgcolor: 'rgba(0,0,0,0.3)' }} />
+
+              <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', color: '#fff', textAlign: 'center', zIndex: 2, width: '100%' }}>
+                <Typography variant="h6">Trending</Typography>
+                <Typography variant="body2">Men collection</Typography>
+                <Button variant="contained" sx={{ mt: 1, bgcolor: '#fff', color: '#000', '&:hover': { bgcolor: '#eee' } }}>Shop Now</Button>
+              </Box>
+            </Box>
+          </Grid>
+
+
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <Box sx={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
+              <Box
+                component="img"
+                src={img2}
+                alt="Women collection"
+                sx={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+              <Box sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', bgcolor: 'rgba(0,0,0,0.3)' }} />
+
+              <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', color: '#fff', textAlign: 'center', zIndex: 2, width: '100%' }}>
+                <Typography variant="h6">Trending</Typography>
+                <Typography variant="body2">Women collection</Typography>
+                <Button variant="contained" sx={{ mt: 1, bgcolor: '#fff', color: '#000', '&:hover': { bgcolor: '#eee' } }}>Shop Now</Button>
+              </Box>
+            </Box>
+          </Grid>
+
+
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <Box sx={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
+              <Box
+                component="img"
+                src={img3}
+                alt="Kids collection"
+                sx={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+              <Box sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', bgcolor: 'rgba(0,0,0,0.3)' }} />
+
+              <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', color: '#fff', textAlign: 'center', zIndex: 2, width: '100%' }}>
+                <Typography variant="h6">Trending</Typography>
+                <Typography variant="body2">Kids collection</Typography>
+                <Button variant="contained" sx={{ mt: 1, bgcolor: '#fff', color: '#000', '&:hover': { bgcolor: '#eee' } }}>Shop Now</Button>
+              </Box>
+            </Box>
+          </Grid>
+        </Grid>
+      </Box>
+
+    </>
+
   );
 }

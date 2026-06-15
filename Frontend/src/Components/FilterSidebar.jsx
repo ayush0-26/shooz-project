@@ -13,18 +13,26 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 
-const FilterSidebar = ({ priceRange, setPriceRange }) => {
+const FilterSidebar = ({
+  priceRange,
+  setPriceRange,
+  selectedBrands = [],
+  setSelectedBrands,
+  selectedAvailability = [],
+  setSelectedAvailability,
+  selectedSizes = [],
+  setSelectedSizes,
+  selectedProductTypes = [],
+  setSelectedProductTypes,
+  selectedTags = [],
+  setSelectedTags,
+  activeTab,
+  setActiveTab
+}) => {
   const [sizeOpen, setSizeOpen] = useState(true);
   const [productTypeOpen, setProductTypeOpen] = useState(true);
   const [moreFilterOpen, setMoreFilterOpen] = useState(true);
 
-  // Individual states for sizes so they toggle black/white individually when clicked
-  const [size6, setSize6] = useState(false);
-  const [size7, setSize7] = useState(false);
-  const [size8, setSize8] = useState(true); // Default active matching video
-  const [size9, setSize9] = useState(false);
-  const [size10, setSize10] = useState(false);
-  const [size11, setSize11] = useState(false);
 
   return (
     <Box sx={{ width: '100%', pr: { md: 1 }, boxSizing: 'border-box' }}>
@@ -36,48 +44,73 @@ const FilterSidebar = ({ priceRange, setPriceRange }) => {
         Filter:
       </Typography>
 
-      {/* ================= COLLECTION SECTION ================= */}
+
       <Typography variant="body1" fontWeight="700" mb={2}>
         Collection
       </Typography>
       <Stack spacing={1.5} mb={4}>
-        <Typography sx={{ fontSize: '0.95rem', color: '#000', fontWeight: '600', textDecoration: 'underline', cursor: 'pointer' }}>
-          Athletic Footwear (8)
-        </Typography>
-        <Typography sx={{ fontSize: '0.95rem', color: '#666', fontWeight: '400', cursor: 'pointer', '&:hover': { color: '#000' } }}>
-          Boots for Every Occasion (8)
-        </Typography>
-        <Typography sx={{ fontSize: '0.95rem', color: '#666', fontWeight: '400', cursor: 'pointer', '&:hover': { color: '#000' } }}>
-          Luxury Leather Shoes (8)
-        </Typography>
-        <Typography sx={{ fontSize: '0.95rem', color: '#666', fontWeight: '400', cursor: 'pointer', '&:hover': { color: '#000' } }}>
-          Sandals & Slides (8)
-        </Typography>
-        <Typography sx={{ fontSize: '0.95rem', color: '#666', fontWeight: '400', cursor: 'pointer', '&:hover': { color: '#000' } }}>
-          Sneakerhead's Haven (10)
-        </Typography>
+        {[
+          'Athletic Footwear',
+          'Boots for Every Occasion',
+          'Luxury Leather Shoes',
+          'Sandals & Slides',
+          "Sneakerhead's Haven"
+        ].map((name, index) => {
+          const isActive = activeTab === index;
+          return (
+            <Typography
+              key={name}
+              onClick={() => setActiveTab && setActiveTab(index)}
+              sx={{
+                fontSize: '0.95rem',
+                color: isActive ? '#000' : '#666',
+                fontWeight: isActive ? '600' : '400',
+                textDecoration: isActive ? 'underline' : 'none',
+                cursor: 'pointer',
+                '&:hover': { color: '#000' }
+              }}
+            >
+              {name}
+            </Typography>
+          );
+        })}
       </Stack>
 
       <Divider sx={{ my: 3, borderColor: '#f0f0f0' }} />
 
-      {/* ================= AVAILABILITY SECTION ================= */}
+
       <Typography variant="body1" fontWeight="700" mb={2}>
         Availability
       </Typography>
       <Stack spacing={1} mb={4}>
-        <FormControlLabel
-          control={<Checkbox defaultChecked size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">In stock (6)</Typography>}
-        />
-        <FormControlLabel
-          control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">Out of stock (4)</Typography>}
-        />
+        {['In stock', 'Out of stock'].map((status) => {
+          const isChecked = selectedAvailability.includes(status);
+          return (
+            <FormControlLabel
+              key={status}
+              control={
+                <Checkbox
+                  checked={isChecked}
+                  onChange={() => {
+                    if (isChecked) {
+                      setSelectedAvailability(selectedAvailability.filter(a => a !== status));
+                    } else {
+                      setSelectedAvailability([...selectedAvailability, status]);
+                    }
+                  }}
+                  size="small"
+                  sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }}
+                />
+              }
+              label={<Typography variant="body2" color="#333">{status}</Typography>}
+            />
+          );
+        })}
       </Stack>
 
       <Divider sx={{ my: 3, borderColor: '#f0f0f0' }} />
 
-      {/* ================= PRICE SECTION ================= */}
+
       <Typography variant="body1" fontWeight="700" mb={2}>
         Price
       </Typography>
@@ -109,36 +142,39 @@ const FilterSidebar = ({ priceRange, setPriceRange }) => {
 
       <Divider sx={{ my: 3, borderColor: '#f0f0f0' }} />
 
-      {/* ================= BRAND SECTION ================= */}
+
       <Typography variant="body1" fontWeight="700" mb={2}>
         Brand
       </Typography>
       <Stack spacing={1} mb={4}>
-        <FormControlLabel
-          control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">ComfortCreek (1)</Typography>}
-        />
-        <FormControlLabel
-          control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">EcoStride (1)</Typography>}
-        />
-        <FormControlLabel
-          control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">ProSteps (1)</Typography>}
-        />
-        <FormControlLabel
-          control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">RetroSole (1)</Typography>}
-        />
-        <FormControlLabel
-          control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-          label={<Typography variant="body2" color="#333">SprintMax (1)</Typography>}
-        />
+        {['ComfortCreek', 'EcoStride', 'ProSteps', 'RetroSole', 'SprintMax'].map((brand) => {
+          const isChecked = selectedBrands.includes(brand);
+          return (
+            <FormControlLabel
+              key={brand}
+              control={
+                <Checkbox
+                  checked={isChecked}
+                  onChange={() => {
+                    if (isChecked) {
+                      setSelectedBrands(selectedBrands.filter(b => b !== brand));
+                    } else {
+                      setSelectedBrands([...selectedBrands, brand]);
+                    }
+                  }}
+                  size="small"
+                  sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }}
+                />
+              }
+              label={<Typography variant="body2" color="#333">{brand}</Typography>}
+            />
+          );
+        })}
       </Stack>
 
       <Divider sx={{ my: 3, borderColor: '#f0f0f0' }} />
 
-      {/* ================= SIZE SECTION ================= */}
+
       <Box
         onClick={() => setSizeOpen(!sizeOpen)}
         sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', mb: 2 }}
@@ -149,72 +185,33 @@ const FilterSidebar = ({ priceRange, setPriceRange }) => {
 
       {sizeOpen && (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 4 }}>
-          {/* Size 6 */}
-          <Box
-            onClick={() => setSize6(!size6)}
-            sx={{
-              width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
-              bgcolor: size6 ? '#000' : '#fff', color: size6 ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
-            }}
-          >
-            6
-          </Box>
-          {/* Size 7 */}
-          <Box
-            onClick={() => setSize7(!size7)}
-            sx={{
-              width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
-              bgcolor: size7 ? '#000' : '#fff', color: size7 ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
-            }}
-          >
-            7
-          </Box>
-          {/* Size 8 */}
-          <Box
-            onClick={() => setSize8(!size8)}
-            sx={{
-              width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
-              bgcolor: size8 ? '#000' : '#fff', color: size8 ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
-            }}
-          >
-            8
-          </Box>
-          {/* Size 9 */}
-          <Box
-            onClick={() => setSize9(!size9)}
-            sx={{
-              width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
-              bgcolor: size9 ? '#000' : '#fff', color: size9 ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
-            }}
-          >
-            9
-          </Box>
-          {/* Size 10 */}
-          <Box
-            onClick={() => setSize10(!size10)}
-            sx={{
-              width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
-              bgcolor: size10 ? '#000' : '#fff', color: size10 ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
-            }}
-          >
-            10
-          </Box>
-          {/* Size 11 */}
-          <Box
-            onClick={() => setSize11(!size11)}
-            sx={{
-              width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
-              bgcolor: size11 ? '#000' : '#fff', color: size11 ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
-            }}
-          >
-            11
-          </Box>
+          {[6, 7, 8].map((sizeVal) => {
+            const isChecked = selectedSizes.includes(sizeVal);
+            return (
+              <Box
+                key={sizeVal}
+                onClick={() => {
+                  if (isChecked) {
+                    setSelectedSizes(selectedSizes.filter(s => s !== sizeVal));
+                  } else {
+                    setSelectedSizes([...selectedSizes, sizeVal]);
+                  }
+                }}
+                sx={{
+                  width: 40, height: 40, border: '1px solid #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontWeight: '600', fontSize: '0.85rem',
+                  bgcolor: isChecked ? '#000' : '#fff', color: isChecked ? '#fff' : '#000', '&:hover': { borderColor: '#000' }
+                }}
+              >
+                {sizeVal}
+              </Box>
+            );
+          })}
         </Box>
       )}
 
       <Divider sx={{ my: 3, borderColor: '#f0f0f0' }} />
 
-      {/* ================= PRODUCT TYPE SECTION ================= */}
+
       <Box
         onClick={() => setProductTypeOpen(!productTypeOpen)}
         sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', mb: 2 }}
@@ -225,24 +222,35 @@ const FilterSidebar = ({ priceRange, setPriceRange }) => {
 
       {productTypeOpen && (
         <Stack spacing={1} mb={4}>
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Running Shoes (2)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Sneakers (1)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Work Shoes (1)</Typography>}
-          />
+          {['Running Shoes', 'Sneakers', 'Work Shoes'].map((pType) => {
+            const isChecked = selectedProductTypes.includes(pType);
+            return (
+              <FormControlLabel
+                key={pType}
+                control={
+                  <Checkbox
+                    checked={isChecked}
+                    onChange={() => {
+                      if (isChecked) {
+                        setSelectedProductTypes(selectedProductTypes.filter(t => t !== pType));
+                      } else {
+                        setSelectedProductTypes([...selectedProductTypes, pType]);
+                      }
+                    }}
+                    size="small"
+                    sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }}
+                  />
+                }
+                label={<Typography variant="body2" color="#333">{pType}</Typography>}
+              />
+            );
+          })}
         </Stack>
       )}
 
       <Divider sx={{ my: 3, borderColor: '#f0f0f0' }} />
 
-      {/* ================= MORE FILTERS SECTION ================= */}
+
       <Box
         onClick={() => setMoreFilterOpen(!moreFilterOpen)}
         sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', mb: 2 }}
@@ -253,30 +261,29 @@ const FilterSidebar = ({ priceRange, setPriceRange }) => {
 
       {moreFilterOpen && (
         <Stack spacing={1} mb={2}>
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Casual (1)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Comfort (2)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Cushioned (3)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Durable (4)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Leather (5)</Typography>}
-          />
-          <FormControlLabel
-            control={<Checkbox size="small" sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }} />}
-            label={<Typography variant="body2" color="#333">Lightweight (6)</Typography>}
-          />
+          {['Casual', 'Comfort', 'Cushioned', 'Durable', 'Leather', 'Lightweight'].map((tagVal) => {
+            const isChecked = selectedTags.includes(tagVal);
+            return (
+              <FormControlLabel
+                key={tagVal}
+                control={
+                  <Checkbox
+                    checked={isChecked}
+                    onChange={() => {
+                      if (isChecked) {
+                        setSelectedTags(selectedTags.filter(t => t !== tagVal));
+                      } else {
+                        setSelectedTags([...selectedTags, tagVal]);
+                      }
+                    }}
+                    size="small"
+                    sx={{ color: '#ccc', '&.Mui-checked': { color: '#000' } }}
+                  />
+                }
+                label={<Typography variant="body2" color="#333">{tagVal}</Typography>}
+              />
+            );
+          })}
         </Stack>
       )}
     </Box>

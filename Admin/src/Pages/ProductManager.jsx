@@ -18,7 +18,7 @@ const ProductManager = () => {
   const [products, setProducts] = useState([]);
   const [selectedTab, setSelectedTab] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedProductForEdit, setSelectedProductForEdit] = useState(null); // 👈 Tracks edit selection object
+  const [selectedProductForEdit, setSelectedProductForEdit] = useState(null); 
 
   const activeCategoryName = categoriesList[selectedTab].name;
 
@@ -38,8 +38,8 @@ const ProductManager = () => {
   }, []);
 
   const filteredProducts = products.filter(p => p.category === activeCategoryName);
-  const averageValuation = filteredProducts.length 
-    ? (filteredProducts.reduce((acc, curr) => acc + curr.price, 0) / filteredProducts.length).toFixed(2) 
+  const averageValuation = filteredProducts.length
+    ? (filteredProducts.reduce((acc, curr) => acc + curr.price, 0) / filteredProducts.length).toFixed(2)
     : 0;
 
   const handleSaveOrUpdateProduct = async (formDataObject) => {
@@ -47,7 +47,7 @@ const ProductManager = () => {
       let url = 'http://localhost:5000/api/products/add';
       let method = 'POST';
 
-      
+
       if (selectedProductForEdit) {
         url = `http://localhost:5000/api/products/update/${selectedProductForEdit._id}`;
         method = 'PUT';
@@ -56,7 +56,7 @@ const ProductManager = () => {
       const res = await fetch(url, { method, body: formDataObject });
 
       if (res.ok) {
-        fetchProducts(); // Refresh cloud elements array lists
+        fetchProducts(); 
         setModalOpen(false);
         setSelectedProductForEdit(null); // reset edit state
       }
@@ -70,7 +70,7 @@ const ProductManager = () => {
     setModalOpen(true);
   };
 
-  
+
   const handleDeleteProduct = async (id) => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
@@ -83,8 +83,8 @@ const ProductManager = () => {
 
   return (
     <Box sx={{ p: { xs: 2, md: 4 }, bgcolor: '#fcfcfc', minHeight: '100vh' }}>
-      
-     
+
+
       <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3, bgcolor: '#fff', borderRadius: 1 }}>
         <Tabs value={selectedTab} onChange={(e, newVal) => setSelectedTab(newVal)} variant="scrollable" scrollButtons="auto">
           {categoriesList.map((cat, idx) => {
@@ -98,12 +98,12 @@ const ProductManager = () => {
         <Typography variant="h4" sx={{ fontWeight: 800, textTransform: 'capitalize' }}>{activeCategoryName}</Typography>
       </Paper>
 
-     
+
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Typography variant="h6" fontWeight="700">Inventory Items List</Typography>
-        <Button 
-          variant="contained" 
-          startIcon={<AddIcon />} 
+        <Button
+          variant="contained"
+          startIcon={<AddIcon />}
           onClick={() => { setSelectedProductForEdit(null); setModalOpen(true); }}
           sx={{ bgcolor: '#111', textTransform: 'none', '&:hover': { bgcolor: '#000' } }}
         >
@@ -112,19 +112,19 @@ const ProductManager = () => {
       </Box>
 
       <StatsOverview productsCount={filteredProducts.length} categoriesCount={categoriesList.length} averageValuation={averageValuation} />
-      
-      <ProductTable 
-        products={filteredProducts.map(p => ({ ...p, id: p._id }))} 
-        onEdit={handleEditClickTrigger} 
-        onDelete={handleDeleteProduct} 
+
+      <ProductTable
+        products={filteredProducts.map(p => ({ ...p, id: p._id }))}
+        onEdit={handleEditClickTrigger}
+        onDelete={handleDeleteProduct}
       />
 
-      <AddProductModal 
-        open={modalOpen} 
-        onClose={() => { setModalOpen(false); setSelectedProductForEdit(null); }} 
-        categories={categoriesList.map(c => c.name)} 
+      <AddProductModal
+        open={modalOpen}
+        onClose={() => { setModalOpen(false); setSelectedProductForEdit(null); }}
+        categories={categoriesList.map(c => c.name)}
         onSave={handleSaveOrUpdateProduct}
-        editData={selectedProductForEdit} 
+        editData={selectedProductForEdit}
       />
 
     </Box>

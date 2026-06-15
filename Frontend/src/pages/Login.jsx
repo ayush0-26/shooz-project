@@ -146,7 +146,7 @@ const Login = () => {
 
         </Typography>
         <Typography>
-          <Link to='forgot' style={{ textDecoration: 'none', color: '#1976d2', fontWeight: 500 }}>
+          <Link to='/forgot' style={{ textDecoration: 'none', color: '#1976d2', fontWeight: 500 }}>
           Forgot Password</Link>
         </Typography>
       </Box>

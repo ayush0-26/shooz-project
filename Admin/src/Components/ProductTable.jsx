@@ -28,7 +28,7 @@ const ProductTable = ({ products, onEdit, onDelete }) => {
               <TableCell>{row.category}</TableCell>
               <TableCell sx={{ fontWeight: '600' }}>${row.price}</TableCell>
               <TableCell align="center">
-                {/* 📝 UPDATE BUTTON */}
+              
                 <IconButton color="primary" onClick={() => onEdit(row)} sx={{ mr: 1 }}>
                   <EditIcon />
                 </IconButton>

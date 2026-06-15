@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom'; // 👈 useLocation ko add kiya tracking ke liye
+import { useLocation, useNavigate } from 'react-router-dom'; 
 import {
   AppBar,
   Toolbar,
@@ -19,25 +19,25 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import logo from '../../assets/logo.webp'; // SHOOZ logo
+import logo from '../../assets/logo.webp';
 
 const Header = () => {
   const navigate = useNavigate();
-  const location = useLocation(); // 👈 URL track karne ke liye remote variable
+  const location = useLocation(); 
   const [activeTab, setActiveTab] = useState(0);
 
-  // 🔄 URL ke basis par active tab indicator line ko manage karna
+
   useEffect(() => {
     if (location.pathname === '/') {
-      setActiveTab(0); // Home select hoga
+      setActiveTab(0); 
     } else if (location.pathname === '/shop') {
-      setActiveTab(1); // Shop select hoga
+      setActiveTab(1); 
     } else {
-      setActiveTab(false); // Login/Register page par koi tab highlight nahi hoga
+      setActiveTab(false); 
     }
   }, [location.pathname]);
 
-  // 🛣️ Tab change controller block
+  
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
     if (newValue === 0) navigate('/');
@@ -47,7 +47,7 @@ const Header = () => {
   return (
     <AppBar position="static" color="transparent" elevation={0} sx={{ borderBottom: '1px solid #f0f0f0' }}>
 
-      {/* Top small status bar */}
+      
       <Box
         sx={{
           bgcolor: '#f8f8f8',
@@ -97,7 +97,7 @@ const Header = () => {
         </Box>
       </Box>
 
-      {/* Main Branding navigation bar */}
+      
       <Toolbar sx={{ px: { xs: 2, md: 6 }, py: 1, display: 'flex', justifyContent: 'space-between' }}>
 
         {/* logo */}
@@ -112,7 +112,7 @@ const Header = () => {
         {/* Navigation Tabs System */}
         <Tabs
           value={activeTab}
-          onChange={handleTabChange} // 👈 Tab change click hook handle tab change standard implementation
+          onChange={handleTabChange}
           textColor="primary"
           indicatorColor="primary"
           sx={{
@@ -131,7 +131,7 @@ const Header = () => {
             }
           }}
         >
-          {/* ✅ FIX: component={Link} aur to="/" hata kar clean tags kiye jisse logic runtime click par switch ho */}
+         
           <Tab label="Home" icon={<KeyboardArrowDownIcon />} iconPosition='end' />
           <Tab label="Shop" icon={<KeyboardArrowDownIcon />} iconPosition='end' />
           <Tab label="Product" icon={<KeyboardArrowDownIcon />} iconPosition='end' />
@@ -140,7 +140,7 @@ const Header = () => {
           <Tab label="Buy Now" />
         </Tabs>
 
-        {/* Icons Utility Bar */}
+        
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <IconButton color="inherit" size="small">
             <SearchIcon sx={{ color: '#222' }} />

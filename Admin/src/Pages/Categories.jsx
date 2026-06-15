@@ -89,7 +89,7 @@ const FrontendCategories = () => {
           </Tabs>
         </Box>
 
-        {/* 3. PRODUCTS IMAGE GRID VIEW */}
+        
         {filteredProducts.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 8 }}>
             <Typography variant="h6" color="text.secondary">No products available in this category yet.</Typography>

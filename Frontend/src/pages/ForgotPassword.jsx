@@ -6,12 +6,11 @@ const ForgotPassword = () => {
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  
+
   const [step, setStep] = useState(1); // 1 = Ask Email, 2 = Ask OTP & Password
   const [msg, setMsg] = useState({ type: '', text: '' });
   const navigate = useNavigate();
 
-  // Submit Step 1: Request OTP
   const handleRequestOtp = async (e) => {
     e.preventDefault();
     try {
@@ -25,13 +24,13 @@ const ForgotPassword = () => {
       if (!res.ok) throw new Error(data.message);
 
       setMsg({ type: 'success', text: data.message });
-      setStep(2); 
+      setStep(2);
     } catch (err) {
       setMsg({ type: 'error', text: err.message });
     }
   };
 
-  
+
   const handleResetPassword = async (e) => {
     e.preventDefault();
     try {
@@ -54,7 +53,7 @@ const ForgotPassword = () => {
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: '#f5f5f5' }}>
       <Box sx={{ width: '100%', maxWidth: '400px', bgcolor: '#fff', p: 4, borderRadius: 2, boxShadow: 2, textAlign: 'center' }}>
-        
+
         <Typography variant="h5" fontWeight="bold" mb={1}>Reset Password</Typography>
         <Typography variant="body2" color="text.secondary" mb={3}>
           {step === 1 ? 'Enter your email to receive a temporary verification code' : 'Enter your verification OTP and write your new password'}

@@ -7,8 +7,10 @@ export const createProduct = async (req, res) => {
             return res.status(400).json({ message: 'Please upload a product image!' });
         const imagePath = `http://localhost:5000/uploads/${req.file.filename}`;
         const newProduct = new Product({
-            name, brand, price: Number(price),
-            category, image: imagePath
+            name, brand, 
+            price: Number(price),
+            category, 
+            image: imagePath
 
         });
         await newProduct.save();
