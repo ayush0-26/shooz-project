@@ -9,7 +9,15 @@ import {
   IconButton,
   Badge,
   Typography,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  ListItemButton,
+  Divider,
 } from '@mui/material';
+
+import CloseIcon from '@mui/icons-material/Close';
 
 import SearchIcon from '@mui/icons-material/Search';
 import PersonIcon from '@mui/icons-material/Person';
@@ -19,13 +27,20 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import MenuIcon from '@mui/icons-material/Menu';
 import logo from '../../assets/logo.webp';
+import { useCart } from '../../Context/CartContext';
+
+import { useWishlist } from '../../Context/Wishlist';
 
 const Header = () => {
   const navigate = useNavigate();
   const location = useLocation(); 
   const [activeTab, setActiveTab] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { cartItems, setIsCartOpen } = useCart();
 
+  const { wishlistItems } = useWishlist();
 
   useEffect(() => {
     if (location.pathname === '/') {
@@ -108,6 +123,16 @@ const Header = () => {
           sx={{ height: 40, width: 'auto', objectFit: 'contain', cursor: 'pointer' }}
           onClick={() => navigate('/')}
         />
+        <IconButton
+            size="large"
+            edge="start"
+            color="inherit"
+            aria-label="menu"
+            onClick={() => setMobileMenuOpen(true)}
+            sx={{ display: { xs: 'inline-flex', md: 'none' }, mr: 1 }}
+          >
+            <MenuIcon />
+          </IconButton>
 
         {/* Navigation Tabs System */}
         <Tabs
@@ -116,6 +141,7 @@ const Header = () => {
           textColor="primary"
           indicatorColor="primary"
           sx={{
+            display: { xs: 'none', md: 'inline-flex' },
             '& .MuiTabs-indicator': { bgcolor: '#000', height: '2px' }, // Blue color hatakar simple elegant black indicator joda
             '& .MuiTab-root': {
               textTransform: 'none',
@@ -150,20 +176,61 @@ const Header = () => {
             <PersonIcon sx={{ color: '#222' }} />
           </IconButton>
 
-          <IconButton color="inherit" size="small">
-            <Badge badgeContent={0} color="error">
+          <IconButton color="inherit" size="small" onClick={() => navigate('/wishlist')}>
+            <Badge badgeContent={wishlistItems.length} color="secondary">
               <FavoriteBorderIcon sx={{ color: '#222' }} />
             </Badge>
           </IconButton>
 
-          <IconButton color="inherit" size="small">
-            <Badge badgeContent={0} color="primary" sx={{ '& .MuiBadge-badge': { bgcolor: '#222', color: '#fff' } }}>
+          <IconButton color="inherit" size="small" onClick={() => setIsCartOpen(true)}>
+            <Badge badgeContent={cartItems.reduce((acc, item) => acc + item.quantity, 0)} color="primary" sx={{ '& .MuiBadge-badge': { bgcolor: '#222', color: '#fff' } }}>
               <ShoppingBagOutlinedIcon sx={{ color: '#222' }} />
             </Badge>
           </IconButton>
         </Box>
 
       </Toolbar>
+
+      {/* Mobile Menu Navigation Drawer */}
+      <Drawer
+        anchor="left"
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        PaperProps={{ sx: { width: '280px' } }}
+      >
+        <Box sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Typography variant="h6" fontWeight="700" color="#111">Menu</Typography>
+          <IconButton onClick={() => setMobileMenuOpen(false)}>
+            <CloseIcon sx={{ color: '#111' }} />
+          </IconButton>
+        </Box>
+        <Divider />
+        <List sx={{ pt: 1 }}>
+          {[
+            { label: 'Home', path: '/' },
+            { label: 'Shop', path: '/shop' },
+            { label: 'Product', path: '/' },
+            { label: 'Blog', path: '/' },
+            { label: 'Pages', path: '/' },
+            { label: 'Buy Now', path: '/' }
+          ].map((item, index) => (
+            <ListItem key={index} disablePadding>
+              <ListItemButton 
+                onClick={() => {
+                  navigate(item.path);
+                  setMobileMenuOpen(false);
+                }}
+                sx={{ py: 1.5, px: 3 }}
+              >
+                <ListItemText 
+                  primary={item.label} 
+                  sx={{ '& .MuiTypography-root': { fontWeight: '600', color: '#111', fontSize: '0.95rem' } }} 
+                />
+              </ListItemButton>
+            </ListItem>
+          ))}
+        </List>
+      </Drawer>
     </AppBar>
   );
 };

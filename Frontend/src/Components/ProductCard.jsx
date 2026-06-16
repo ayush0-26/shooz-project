@@ -1,11 +1,21 @@
 import React from 'react';
 import { Box, Card, CardMedia, CardContent, Typography } from '@mui/material';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import FavoriteIcon from '@mui/icons-material/Favorite'; // 🔥 Filled Heart Icon
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'; // Blank Heart Icon
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 
+import { useCart } from '../Context/CartContext';
+import { useWishlist } from '../Context/Wishlist';
+
 const ProductCard = ({ product, gridCols }) => {
+  const { addToCart } = useCart();
+  // ⚡ Wishlist hooks activate kiye
+  const { toggleWishlist, isInWishlist } = useWishlist(); 
+
+  const isFavorite = isInWishlist(product._id); // Check status for this product
+
   return (
     <Card
       elevation={0}
@@ -22,10 +32,6 @@ const ProductCard = ({ product, gridCols }) => {
         }
       }}
     >
-      {/* Sale Badge */}
-      
-
-
       <Box sx={{ bgcolor: '#f9f9f9', p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', height: gridCols === 2 ? '420px' : '240px', transition: 'height 0.3s ease-in-out' }}>
         <CardMedia
           component="img"
@@ -34,7 +40,6 @@ const ProductCard = ({ product, gridCols }) => {
           sx={{ objectFit: 'contain', maxHeight: '100%', maxWidth: '100%' }}
         />
       </Box>
-
 
       <CardContent sx={{ px: 0, pt: 2, pb: 1, position: 'relative' }}>
         <Typography variant="body2" color="#888" sx={{ fontSize: '0.85rem', mb: 0.5 }}>
@@ -49,7 +54,6 @@ const ProductCard = ({ product, gridCols }) => {
           <Typography variant="body2" color="#aaa" sx={{ textDecoration: 'line-through', fontSize: '0.85rem' }}>$32.00</Typography>
         </Box>
 
-
         <Box
           className="hover-action-row"
           sx={{
@@ -58,13 +62,28 @@ const ProductCard = ({ product, gridCols }) => {
             transition: 'opacity 0.3s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.3s', zIndex: 5
           }}
         >
-          <Typography sx={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 0.5, '&:hover': { color: '#888' } }}>
+          <Typography 
+            onClick={() => addToCart(product)}
+            sx={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 0.5, '&:hover': { color: '#888' } }}
+          >
             <ShoppingCartIcon sx={{ fontSize: '0.95rem' }} /> Add to cart
           </Typography>
 
           <Box sx={{ display: 'flex', gap: 1.2, color: '#666' }}>
             <VisibilityIcon sx={{ fontSize: '1rem', cursor: 'pointer', '&:hover': { color: '#000' } }} />
-            <FavoriteBorderIcon sx={{ fontSize: '1rem', cursor: 'pointer', '&:hover': { color: '#000' } }} />
+            
+            {isFavorite ? (
+              <FavoriteIcon 
+                onClick={() => toggleWishlist(product)} 
+                sx={{ fontSize: '1rem', cursor: 'pointer', color: '#ff1744', '&:hover': { color: '#d50000' } }} 
+              />
+            ) : (
+              <FavoriteBorderIcon 
+                onClick={() => toggleWishlist(product)} 
+                sx={{ fontSize: '1rem', cursor: 'pointer', '&:hover': { color: '#000' } }} 
+              />
+            )}
+
             <CompareArrowsIcon sx={{ fontSize: '1rem', cursor: 'pointer', '&:hover': { color: '#000' } }} />
           </Box>
         </Box>
