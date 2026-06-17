@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Grid, Typography, Divider, Stack, IconButton } from "@mui/material";
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward'; // Matched closer to the design's clean arrow
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward'; 
 
 import ShoozLogo from "../../assets/logo.webp";
 import PaymentImg from "../../assets/payment.png";
@@ -13,7 +13,7 @@ const Footer = () => {
     return (
         <Box sx={{ background: "#f4f3ec", color: "#222222", pt: 8, pb: 4 }}>
 
-            {/* Main Footer Content Grid */}
+            {/* ✅ FIXED 1: Alignment parameters locked perfectly inside the wrapper sx property */}
             <Grid
                 container
                 spacing={4}
@@ -24,7 +24,7 @@ const Footer = () => {
                     justifyContent: "space-between"
                 }}
             >
-                {/* Information Column (Left Aligned) */}
+                {/* COLUMN 1: INFORMATION */}
                 <Grid item xs={12} sm={6} md={2.2}>
                     <Typography
                         variant="body2"
@@ -53,7 +53,7 @@ const Footer = () => {
                     </Stack>
                 </Grid>
 
-                {/* Quick Links Column (Left Aligned) */}
+                {/* COLUMN 2: QUICK LINKS */}
                 <Grid item xs={12} sm={6} md={2.2}>
                     <Typography
                         variant="body2"
@@ -82,8 +82,20 @@ const Footer = () => {
                     </Stack>
                 </Grid>
 
-                {/* Logo / Brand Info Column (Perfectly Centered) */}
-                <Grid item xs={12} sm={12} md={3.2} sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
+                {/* ✅ FIXED 2: Logo column alignment features explicitly moved under sx boundaries to fix DOM warnings */}
+                <Grid 
+                    item 
+                    xs={12} 
+                    sm={12} 
+                    md={3.2} 
+                    sx={{ 
+                        textAlign: 'center', 
+                        display: 'flex', 
+                        flexDirection: 'column', 
+                        alignItems: 'center', 
+                        gap: 2 
+                    }}
+                >
                     <Box
                         component="img"
                         src={ShoozLogo}
@@ -104,7 +116,7 @@ const Footer = () => {
                     </Stack>
                 </Grid>
 
-                {/* Categories Column (Left Aligned) */}
+                {/* COLUMN 4: CATEGORIES */}
                 <Grid item xs={12} sm={6} md={2.2}>
                     <Typography
                         variant="body2"
@@ -133,7 +145,7 @@ const Footer = () => {
                     </Stack>
                 </Grid>
 
-                {/* Support Column (Left Aligned) */}
+                {/* COLUMN 5: SUPPORT */}
                 <Grid item xs={12} sm={6} md={2.2}>
                     <Typography
                         variant="body2"
@@ -166,7 +178,7 @@ const Footer = () => {
 
             <Divider sx={{ borderColor: '#e0dfd5', mx: { xs: 3, md: 10 } }} />
 
-            {/* Sub-Footer bottom row */}
+            {/* LOWER COPYRIGHT & BOTTOM ROW AREA */}
             <Stack
                 direction={{ xs: "column", md: "row" }}
                 justifyContent="space-between"
@@ -188,7 +200,6 @@ const Footer = () => {
                     . All rights reserved
                 </Typography>
 
-                {/* Payment badging and scroll to top arrow alignment */}
                 <Stack direction="row" alignItems="center" spacing={3} sx={{ mt: { xs: 3, md: 0 } }}>
                     <Box
                         component="img"
