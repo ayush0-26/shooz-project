@@ -88,7 +88,8 @@ const Header = () => {
                 onClick={() => {
                   localStorage.removeItem('token');
                   localStorage.removeItem('user');
-                  navigate('/login');
+                  localStorage.removeItem('wishlist');
+                  window.location.href = '/login';
                 }}
                 sx={{ color: '#ff1744', cursor: 'pointer', fontWeight: 600, '&:hover': { textDecoration: 'underline' } }}
               >
@@ -134,7 +135,7 @@ const Header = () => {
             <MenuIcon />
           </IconButton>
 
-        {/* Navigation Tabs System */}
+        
         <Tabs
           value={activeTab}
           onChange={handleTabChange}
@@ -176,14 +177,28 @@ const Header = () => {
             <PersonIcon sx={{ color: '#222' }} />
           </IconButton>
 
-          <IconButton color="inherit" size="small" onClick={() => navigate('/wishlist')}>
-            <Badge badgeContent={wishlistItems.length} color="secondary">
+          <IconButton color="inherit" size="small" onClick={() => {
+            if (!localStorage.getItem('token')) {
+              alert("Please login first to view your wishlist!");
+              navigate('/login');
+            } else {
+              navigate('/wishlist');
+            }
+          }}>
+            <Badge badgeContent={localStorage.getItem('token') ? wishlistItems.length : 0} color="secondary">
               <FavoriteBorderIcon sx={{ color: '#222' }} />
             </Badge>
           </IconButton>
 
-          <IconButton color="inherit" size="small" onClick={() => setIsCartOpen(true)}>
-            <Badge badgeContent={cartItems.reduce((acc, item) => acc + item.quantity, 0)} color="primary" sx={{ '& .MuiBadge-badge': { bgcolor: '#222', color: '#fff' } }}>
+          <IconButton color="inherit" size="small" onClick={() => {
+            if (!localStorage.getItem('token')) {
+              alert("Please login first to view your cart!");
+              navigate('/login');
+            } else {
+              setIsCartOpen(true);
+            }
+          }}>
+            <Badge badgeContent={localStorage.getItem('token') ? cartItems.reduce((acc, item) => acc + item.quantity, 0) : 0} color="primary" sx={{ '& .MuiBadge-badge': { bgcolor: '#222', color: '#fff' } }}>
               <ShoppingBagOutlinedIcon sx={{ color: '#222' }} />
             </Badge>
           </IconButton>

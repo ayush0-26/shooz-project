@@ -27,7 +27,7 @@ function App() {
         <Route path="/shop" element={<Categories />} />
 
        
-        <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/wishlist" element={localStorage.getItem('token') ? <Wishlist /> : <Navigate to="/login" replace />} />
 
         
         <Route path="/login" element={<Login />} />

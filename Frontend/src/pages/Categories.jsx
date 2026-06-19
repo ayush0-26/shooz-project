@@ -26,6 +26,7 @@ const categoriesData = [
 
 const Categories = () => {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState(categoriesData);
   const [activeTab, setActiveTab] = useState(0);
   const [gridCols, setGridCols] = useState(4);
 
@@ -52,19 +53,41 @@ const Categories = () => {
   const [draftSortBy, setDraftSortBy] = useState('Alphabetically, A-Z');
 
   useEffect(() => {
-    const fetchLiveProducts = async () => {
+    const fetchLiveProductsAndCategories = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/products/all');
-        const data = await res.json();
-        if (res.ok) setProducts(data);
+        const pRes = await fetch('http://localhost:5000/api/products/all');
+        const pData = await pRes.json();
+        if (pRes.ok) setProducts(pData);
+
+        const cRes = await fetch('http://localhost:5000/api/categories');
+        const cData = await cRes.json();
+        if (cRes.ok && cData.categories) {
+          const mappedCategories = cData.categories.map((cat, idx) => {
+            let banner = img1;
+            if (cat.name === 'Athletic Footwear') banner = img1;
+            else if (cat.name === 'Boots for Every Occasion') banner = img2;
+            else if (cat.name === 'Luxury Leather Shoes') banner = img3;
+            else if (cat.name === 'Sandals & Slides') banner = img4;
+            else if (cat.name === "Sneakerhead's Haven") banner = img5;
+            else if (cat.image) banner = cat.image;
+            return {
+              id: cat._id || idx,
+              name: cat.name,
+              banner: banner
+            };
+          });
+          if (mappedCategories.length > 0) {
+            setCategories(mappedCategories);
+          }
+        }
       } catch (err) {
         console.error("Error connecting with backend store server:", err.message);
       }
     };
-    fetchLiveProducts();
+    fetchLiveProductsAndCategories();
   }, []);
 
-  const currentCategoryName = categoriesData[activeTab].name;
+  const currentCategoryName = categories[activeTab]?.name || "";
 
   const handleOpenDrawer = () => {
     setDraftPriceRange(priceRange);
@@ -137,14 +160,14 @@ const Categories = () => {
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: '#fff' }}>
-      <HeroBanner categoryName={currentCategoryName} bannerImage={categoriesData[activeTab].banner} />
+      <HeroBanner categoryName={currentCategoryName} bannerImage={categories[activeTab]?.banner || img1} />
 
       <Box sx={{ maxWidth: '1600px', margin: '0 auto', px: { xs: 2, md: 4 } }}>
         
         {/* Tabs */}
         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 5, display: 'flex', justifyContent: 'center' }}>
           <Tabs value={activeTab} onChange={(e, val) => setActiveTab(val)} variant="scrollable" scrollButtons="auto">
-            {categoriesData.map((cat) => <Tab key={cat.id} label={cat.name} />)}
+            {categories.map((cat) => <Tab key={cat.id} label={cat.name} />)}
           </Tabs>
         </Box>
 
@@ -167,6 +190,9 @@ const Categories = () => {
               selectedSizes={selectedSizes} setSelectedSizes={setSelectedSizes}
               selectedProductTypes={selectedProductTypes} setSelectedProductTypes={setSelectedProductTypes}
               selectedTags={selectedTags} setSelectedTags={setSelectedTags}
+              categories={categories.map(c => c.name)}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
             />
           </Box>
 

@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Box, Typography, Button, MobileStepper, Grid } from '@mui/material';
+import React, { useState, useEffect, useRef } from 'react';
+import { Box, Typography, Button, MobileStepper, Grid, Pagination, Container } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ProductCard from '../Components/ProductCard';
 
 import img1 from '../assets/grid-three-1.webp';
 import img2 from '../assets/grid-three-2.webp';
@@ -32,6 +33,27 @@ const carouselData = [
 export default function CustomCarousel() {
   const [activeStep, setActiveStep] = useState(0);
   const maxSteps = carouselData.length;
+
+  const [products, setProducts] = useState([]);
+
+  const [page, setPage] = useState(1);
+  const productsPerPage = 8;
+  const productsSectionRef = useRef(null);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await fetch('http://localhost:5000/api/products/all');
+        const data = await res.json();
+        if (res.ok) {
+          setProducts(data);
+        }
+      } catch (err) {
+        console.error("Error fetching products on homepage:", err.message);
+      }
+    };
+    fetchProducts();
+  }, []);
 
 
   useEffect(() => {
@@ -236,7 +258,59 @@ export default function CustomCarousel() {
         </Grid>
       </Box>
 
-    </>
+      {/* Featured Products List with Pagination */}
+      <Container maxWidth="lg" sx={{ py: 8 }} ref={productsSectionRef}>
+        <Box sx={{ textAlign: 'center', mb: 6 }}>
+          <Typography variant="h4" fontWeight="800" sx={{ color: '#111', mb: 1.5, letterSpacing: '0.5px' }}>
+            Featured Products
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.95rem', fontWeight: '500' }}>
+            Explore our curated selection of high-quality premium footwear
+          </Typography>
+        </Box>
 
+        {products.length === 0 ? (
+          <Box sx={{ textAlign: 'center', py: 6 }}>
+            <Typography variant="body1" color="text.secondary" fontWeight="500">
+              No products found in the database.
+            </Typography>
+          </Box>
+        ) : (
+          <>
+            <Grid container spacing={4}>
+              {products
+                .slice((page - 1) * productsPerPage, page * productsPerPage)
+                .map((product) => (
+                  <Grid item xs={12} sm={6} md={3} key={product._id || product.id} sx={{ display: 'flex' }}>
+                    <ProductCard product={product} gridCols={4} />
+                  </Grid>
+                ))}
+            </Grid>
+
+            {products.length > productsPerPage && (
+              <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
+                <Pagination
+                  count={Math.ceil(products.length / productsPerPage)}
+                  page={page}
+                  onChange={(e, val) => {
+                    setPage(val);
+                    productsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  sx={{
+                    '& .Mui-selected': {
+                      bgcolor: '#111 !important',
+                      color: '#fff',
+                    },
+                    '& .MuiPaginationItem-root:hover': {
+                      bgcolor: '#eee',
+                    }
+                  }}
+                />
+              </Box>
+            )}
+          </>
+        )}
+      </Container>
+    </>
   );
 }

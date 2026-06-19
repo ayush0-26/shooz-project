@@ -27,7 +27,14 @@ const FilterSidebar = ({
   selectedTags = [],
   setSelectedTags,
   activeTab,
-  setActiveTab
+  setActiveTab,
+  categories = [
+    'Athletic Footwear',
+    'Boots for Every Occasion',
+    'Luxury Leather Shoes',
+    'Sandals & Slides',
+    "Sneakerhead's Haven"
+  ]
 }) => {
   const [sizeOpen, setSizeOpen] = useState(true);
   const [productTypeOpen, setProductTypeOpen] = useState(true);
@@ -49,13 +56,7 @@ const FilterSidebar = ({
         Collection
       </Typography>
       <Stack spacing={1.5} mb={4}>
-        {[
-          'Athletic Footwear',
-          'Boots for Every Occasion',
-          'Luxury Leather Shoes',
-          'Sandals & Slides',
-          "Sneakerhead's Haven"
-        ].map((name, index) => {
+        {categories.map((name, index) => {
           const isActive = activeTab === index;
           return (
             <Typography

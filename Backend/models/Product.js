@@ -7,13 +7,7 @@ const productSchema = new mongoose.Schema({
   category: { 
     type: String, 
     required: true,
-    enum: [
-      "Athletic Footwear",
-      "Boots for Every Occasion",
-      "Luxury Leather Shoes",
-      "Sandals & Slides",
-      "Sneakerhead's Haven"
-    ] 
+    trim: true
   },
   image: { type: String, required: true } 
 }, { timestamps: true });

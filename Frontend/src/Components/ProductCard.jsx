@@ -5,16 +5,36 @@ import FavoriteIcon from '@mui/icons-material/Favorite'; // 🔥 Filled Heart Ic
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'; // Blank Heart Icon
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
+import { useNavigate } from 'react-router-dom';
 
 import { useCart } from '../Context/CartContext';
 import { useWishlist } from '../Context/Wishlist';
 
 const ProductCard = ({ product, gridCols }) => {
+  const navigate = useNavigate();
   const { addToCart } = useCart();
   // ⚡ Wishlist hooks activate kiye
   const { toggleWishlist, isInWishlist } = useWishlist(); 
 
   const isFavorite = isInWishlist(product._id); // Check status for this product
+
+  const handleAddToCart = () => {
+    if (!localStorage.getItem('token')) {
+      alert("Please login first to add products to your cart!");
+      navigate('/login');
+      return;
+    }
+    addToCart(product);
+  };
+
+  const handleToggleWishlist = () => {
+    if (!localStorage.getItem('token')) {
+      alert("Please login first to add products to your wishlist!");
+      navigate('/login');
+      return;
+    }
+    toggleWishlist(product);
+  };
 
   return (
     <Card
@@ -63,7 +83,7 @@ const ProductCard = ({ product, gridCols }) => {
           }}
         >
           <Typography 
-            onClick={() => addToCart(product)}
+            onClick={handleAddToCart}
             sx={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 0.5, '&:hover': { color: '#888' } }}
           >
             <ShoppingCartIcon sx={{ fontSize: '0.95rem' }} /> Add to cart
@@ -74,12 +94,12 @@ const ProductCard = ({ product, gridCols }) => {
             
             {isFavorite ? (
               <FavoriteIcon 
-                onClick={() => toggleWishlist(product)} 
+                onClick={handleToggleWishlist} 
                 sx={{ fontSize: '1rem', cursor: 'pointer', color: '#ff1744', '&:hover': { color: '#d50000' } }} 
               />
             ) : (
               <FavoriteBorderIcon 
-                onClick={() => toggleWishlist(product)} 
+                onClick={handleToggleWishlist} 
                 sx={{ fontSize: '1rem', cursor: 'pointer', '&:hover': { color: '#000' } }} 
               />
             )}
