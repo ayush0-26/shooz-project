@@ -13,7 +13,7 @@ const upload = multer({ storage });
 
 router.post('/add', upload.single('image'), createProduct);
 router.get('/all', getAllProducts);
-router.put('/update/:id', upload.single('image'), updateProduct); // 👈 Added Update Route endpoint
+router.put('/update/:id', upload.single('image'), updateProduct); 
 router.delete('/delete/:id', deleteProduct);
 
 export default router;
