@@ -152,6 +152,7 @@ const CartDrawer = () => {
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1 }}>
           <CheckoutButton
             totalAmount={subtotal}
+            cartItems={cartItems}
             onSuccess={() => setIsCartOpen(false)} // Payment success hone par drawer auto-close ho jayega
           />
         </Box>

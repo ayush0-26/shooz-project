@@ -1,6 +1,6 @@
 import Category from "../models/Category.js";
 
-// 📥 Get all categories
+// Get all categories
 export const getCategories = async (req, res) => {
     try {
         const categories = await Category.find({}).sort({ createdAt: -1 });
@@ -10,7 +10,7 @@ export const getCategories = async (req, res) => {
     }
 };
 
-// 🚀 Add a new category
+
 export const addCategory = async (req, res) => {
     try {
         const { name } = req.body;
@@ -18,7 +18,7 @@ export const addCategory = async (req, res) => {
             return res.status(400).json({ message: 'Category name is required!' });
         }
 
-        // Check if category already exists
+        
         const existingCategory = await Category.findOne({ name: name.trim() });
         if (existingCategory) {
             return res.status(400).json({ message: 'Category already exists!' });
@@ -35,7 +35,7 @@ export const addCategory = async (req, res) => {
     }
 };
 
-// 📝 Update an existing category
+
 export const updateCategory = async (req, res) => {
     try {
         const { id } = req.params;

@@ -3,9 +3,11 @@ import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-ro
 import { Box, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Typography, Divider } from '@mui/material';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import CategoryIcon from '@mui/icons-material/Category';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 
 import ProductManager from './pages/ProductManager';
 import Categories from './pages/Categories';
+import Orders from './pages/Orders';
 
 const drawerWidth = 240;
 
@@ -36,9 +38,16 @@ const App = () => {
             </ListItem>
 
             <ListItem disablePadding>
-              <ListItemButton component={Link} to="/admin/categories" sx={{ borderRadius: 2, '&:hover': { bgcolor: '#222' } }}>
+              <ListItemButton component={Link} to="/admin/categories" sx={{ borderRadius: 2, mb: 1, '&:hover': { bgcolor: '#222' } }}>
                 <ListItemIcon sx={{ color: '#fff' }}><CategoryIcon /></ListItemIcon>
                 <ListItemText primary="Categories" />
+              </ListItemButton>
+            </ListItem>
+
+            <ListItem disablePadding>
+              <ListItemButton component={Link} to="/admin/orders" sx={{ borderRadius: 2, '&:hover': { bgcolor: '#222' } }}>
+                <ListItemIcon sx={{ color: '#fff' }}><ShoppingCartIcon /></ListItemIcon>
+                <ListItemText primary="Orders" />
               </ListItemButton>
             </ListItem>
           </List>
@@ -49,6 +58,7 @@ const App = () => {
             <Route path="/admin" element={<Navigate to="/admin/products" replace />} />
             <Route path="/admin/products" element={<ProductManager />} />
             <Route path="/admin/categories" element={<Categories />} />
+            <Route path="/admin/orders" element={<Orders />} />
             <Route path="*" element={<Navigate to="/admin/products" replace />} />
           </Routes>
         </Box>

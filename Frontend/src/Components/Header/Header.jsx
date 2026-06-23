@@ -83,6 +83,15 @@ const Header = () => {
               <Typography variant="caption" sx={{ color: '#555', fontWeight: 600 }}>
                 Hi, {JSON.parse(localStorage.getItem('user') || '{}')?.name || 'User'}
               </Typography>
+              <Typography variant="caption" sx={{ color: '#ccc' }}>|</Typography>
+              <Typography
+                variant="caption"
+                onClick={() => navigate('/orders')}
+                sx={{ color: '#555', cursor: 'pointer', fontWeight: 600, '&:hover': { textDecoration: 'underline' } }}
+              >
+                My Orders
+              </Typography>
+              <Typography variant="caption" sx={{ color: '#ccc' }}>|</Typography>
               <Typography
                 variant="caption"
                 onClick={() => {
@@ -173,7 +182,13 @@ const Header = () => {
             <SearchIcon sx={{ color: '#222' }} />
           </IconButton>
 
-          <IconButton color="inherit" size="small" onClick={() => navigate('/login')}>
+          <IconButton color="inherit" size="small" onClick={() => {
+            if (localStorage.getItem('token')) {
+              navigate('/orders');
+            } else {
+              navigate('/login');
+            }
+          }}>
             <PersonIcon sx={{ color: '#222' }} />
           </IconButton>
 
