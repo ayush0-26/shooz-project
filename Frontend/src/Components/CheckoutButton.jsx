@@ -29,7 +29,7 @@ const CheckoutButton = ({ totalAmount, cartItems = [], onSuccess }) => {
   
   const [formErrors, setFormErrors] = useState({});
 
-  // Prefill user details if logged in
+  
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
     if (savedUser) {
@@ -171,9 +171,9 @@ const CheckoutButton = ({ totalAmount, cartItems = [], onSuccess }) => {
 
               if (orderRes.ok) {
                 alert("🎉 Order placed successfully!");
-                clearCart(); // Clear cart in frontend context
-                if (onSuccess) onSuccess(); // Trigger drawer close
-                navigate('/orders'); // Redirect to user's orders list
+                clearCart(); 
+                if (onSuccess) onSuccess(); 
+                navigate('/orders');
               } else {
                 alert(`Order creation failed: ${orderData.message}`);
                 if (orderRes.status === 401) {
@@ -235,10 +235,10 @@ const CheckoutButton = ({ totalAmount, cartItems = [], onSuccess }) => {
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} fullWidth maxWidth="xs">
         <DialogTitle sx={{ fontWeight: 'bold', pb: 1 }}>Shipping Details</DialogTitle>
         <DialogContent>
-          <Typography variant="body2" color="text.secondary" mb={3}>
+          <Typography variant="body2" color="text.secondary" mb={3} >
             Please fill in your delivery details to complete your order.
           </Typography>
-          <Box component="form" noValidate onSubmit={handleProceedToPayment} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box component="form" noValidate onSubmit={handleProceedToPayment} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }} mt={3}>
             <TextField
               label="Recipient Name"
               name="name"
@@ -250,6 +250,7 @@ const CheckoutButton = ({ totalAmount, cartItems = [], onSuccess }) => {
               helperText={formErrors.name}
               variant="outlined"
               size="small"
+              
             />
             <TextField
               label="Email Address"

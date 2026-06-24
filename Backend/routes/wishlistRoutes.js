@@ -4,7 +4,7 @@ import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// Apply authentication protection to all wishlist routes
+
 router.use(protect);
 
 router.post('/add', addToWishlist);

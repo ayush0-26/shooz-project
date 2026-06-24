@@ -11,21 +11,21 @@ const carouselData = [
     subtitle: "STEP INTO STYLE",
     title: "Discover The Latest Trends In Footwear",
     description: "From classic sneakers to trendy boots, our collection has something for everyone.",
-    bgImage: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000", // Replace with your orange shoe img
+    bgImage: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000", 
     btnText: "SHOP NOW"
   },
   {
     subtitle: "ELEVATE YOUR LOOK",
     title: "Find The Perfect Pair Of Shoes To Complete Your Look",
     description: "Explore our wide range of styles, colors, and materials to find the perfect shoes for any occasion.",
-    bgImage: "https://images.unsplash.com/photo-1514989940723-e8e5163ccbe8?w=1000", // Replace with your dark purple shoe img
+    bgImage: "https://images.unsplash.com/photo-1514989940723-e8e5163ccbe8?w=1000",
     btnText: "SHOP NOW"
   },
   {
     subtitle: "COMFORT FIRST",
     title: "Discover Shoes That Look Good And Feel Even Better",
     description: "Features comfortable and stylish footwear to keep your feet happy all day long.",
-    bgImage: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1000", // Replace with your running/beach img
+    bgImage: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1000", 
     btnText: "SHOP NOW"
   }
 ];
